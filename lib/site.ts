@@ -21,6 +21,7 @@ export const businesses = [
   { href: "/shop", label: "Shop", title: "Shops and small businesses", text: "Daily sales, stock, customer credit and the cash book." },
 ];
 
+// Links used by the header, footer and sitemap.
 export const nav = [
   ...businesses.map(({ href, label }) => ({ href, label })),
   { href: "/features", label: "Features" },

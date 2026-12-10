@@ -2,10 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+// Shows the value, or a yellow [label] while it is still empty in lib/site.ts.
 export function Fill({ value, label }: { value: string; label: string }) {
   return value ? <>{value}</> : <span className="rounded bg-amber-100 px-1">[{label}]</span>;
 }
 
+// Phone frame around an app screenshot from public/screens.
 export function Phone({ src, alt, priority }: { src: string; alt: string; priority?: boolean }) {
   return (
     <div className="mx-auto w-full max-w-[260px] rounded-[2.25rem] border-[7px] border-ink bg-ink shadow-2xl shadow-primary/20">

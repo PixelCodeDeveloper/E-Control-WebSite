@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #2b44c7;
+  --color-secondary: #5b3fd0;
+  --color-member: #0f766e;
+  --color-member-light: #14b8a6;
+  --color-ink: #1b1d24;
+  --color-muted: #5b6070;
+  --color-surface: #f4f5fb;
+  --color-line: #e2e4f0;
+}
+
+html { scroll-behavior: smooth; }
+body { background: #fff; color: var(--color-ink); font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@utility wrap { margin-inline: auto; width: 100%; max-width: 72rem; padding-inline: 1.25rem; }
+@utility btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 0.75rem 1.5rem; font-weight: 600; }
+
+.legal h2 { font-size: 1.2rem; font-weight: 700; margin: 2rem 0 0.5rem; }
+.legal p, .legal li { line-height: 1.75; color: #353846; }
+.legal p { margin: 0.6rem 0; }
+.legal ul { list-style: disc; padding-left: 1.25rem; }
+.legal ol { list-style: decimal; padding-left: 1.25rem; }

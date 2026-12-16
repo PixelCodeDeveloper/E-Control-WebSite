@@ -5,7 +5,7 @@ import nodemailer from "nodemailer";
 
 export type State = { ok: boolean; message: string; values?: Record<string, string> };
 
-const limits = { name: 80, business: 120, type: 40, phone: 20, city: 60, message: 2000 };
+const limits = { kind: 10, name: 80, business: 120, phone: 20, email: 120, industry: 60, solution: 80, message: 2000 };
 // In-memory rate limit: enough for one server; resets on restart.
 const hits = new Map<string, number[]>();
 const thanks = { ok: true, message: "Thank you. We will contact you soon." };
@@ -18,8 +18,9 @@ export async function sendEnquiry(_: State, form: FormData): Promise<State> {
   // Honeypot: people never see this field, bots fill it.
   if (form.get("website")) return thanks;
 
-  if (!v.name || !v.business || !v.type || !v.city) return fail("Please fill in all required fields.");
+  if (!v.name || !v.business || !v.industry || !v.solution) return fail("Please fill in all required fields.");
   if (!/^[+\d][\d\s-]{7,}$/.test(v.phone)) return fail("Please enter a valid phone number.");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return fail("Please enter a valid email address.");
 
   const ip = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
   const now = Date.now();
@@ -40,8 +41,9 @@ export async function sendEnquiry(_: State, form: FormData): Promise<State> {
       .sendMail({
         from: SMTP_FROM || SMTP_USER,
         to: CONTACT_TO,
-        subject: `Demo request: ${v.business.replace(/\s+/g, " ")}`,
-        text: `Name: ${v.name}\nBusiness: ${v.business}\nType: ${v.type}\nPhone: ${v.phone}\nCity: ${v.city}\n\n${v.message}`,
+        replyTo: v.email,
+        subject: `${v.kind === "demo" ? "Demo request" : "Website enquiry"}: ${v.business.replace(/\s+/g, " ")}`,
+        text: `Name: ${v.name}\nBusiness: ${v.business}\nPhone: ${v.phone}\nEmail: ${v.email}\nIndustry: ${v.industry}\nSolution: ${v.solution}\n\n${v.message}`,
       });
   } catch (error) {
     console.error("Contact form: sending failed", error);
